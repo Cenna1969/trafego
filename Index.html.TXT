@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialista em Marketing Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .avatar-container {
+            margin: 0 auto 1.5rem;
+            width: 140px;
+            height: 140px;
+            position: relative;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fdbb2d;
+            box-shadow: 0 0 25px rgba(253, 187, 45, 0.4);
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #fdbb2d;
+            color: #000;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .name {
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 0.2rem;
+            font-weight: 700;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            color: #fdbb2d;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(253, 187, 45, 0.1);
+            border-radius: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fdbb2d;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #ccc;
+            margin-top: 0.2rem;
+            text-transform: uppercase;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .link-btn {
+            background: linear-gradient(45deg, #fdbb2d, #f46b45);
+            color: #000;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(253, 187, 45, 0.4);
+        }
+
+        .link-btn.secondary {
+            background: transparent;
+            color: #fdbb2d;
+            border: 2px solid #fdbb2d;
+        }
+
+        .link-btn.secondary:hover {
+            background: #fdbb2d;
+            color: #000;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid #fdbb2d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fdbb2d;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: #fdbb2d;
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(253, 187, 45, 0.4);
+        }
+
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .testimonial:before {
+            content: """;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-size: 3rem;
+            color: #fdbb2d;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(253, 187, 45, 0.2);
+            color: #fdbb2d;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* Animações */
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            
+            .avatar-container {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .name {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ======================== */
+        /* SISTEMA DE ATIVAÇÃO */
+        /* ======================== */
+        .activation-container {
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .activation-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(253, 187, 45, 0.3);
+        }
+
+        .activate-btn {
+            background: linear-gradient(45deg, #fdbb2d, #f46b45);
+            color: #000;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .activate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(253, 187, 45, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- CONTEÚDO PRINCIPAL (oculto inicialmente) -->
+    <div class="container fade-in" id="main-content" style="display: none;">
+        <div class="avatar-container">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&q=80&fm=jpg&crop=entropy&cs=tinysrgb" alt="Especialista em Marketing" class="avatar">
+            <div class="verified-badge">
+                <i class="fas fa-check"></i>
+            </div>
+        </div>
+
+        <h1 class="name">Carlos Silva</h1>
+        <p class="title">Especialista em Marketing Digital</p>
+        
+        <p class="tagline">Transformando tráfego em resultados mensuráveis</p>
+
+        <div class="badges">
+            <div class="badge">Google Ads</div>
+            <div class="badge">Meta Ads</div>
+            <div class="badge">SEO</div>
+            <div class="badge">CRO</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">+287</div>
+                <div class="stat-label">Clientes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">+15M</div>
+                <div class="stat-label">Em Vendas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">94%</div>
+                <div class="stat-label">Sucesso</div>
+            </div>
+        </div>
+
+        <div class="testimonial">
+            "Carlos aumentou nossas vendas em 340% em apenas 3 meses. Recomendo!"
+            <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #fdbb2d;">- Maria Santos, E-commerce</div>
+        </div>
+
+        <div class="links">
+            <a href="#" class="link-btn pulse">
+                <i class="fas fa-calendar-check"></i> Agendar Consultoria Gratuita
+            </a>
+            <a href="#" class="link-btn secondary">
+                <i class="fas fa-book"></i> Baixar E-book Gratuito
+            </a>
+            <a href="#" class="link-btn secondary">
+                <i class="fas fa-play-circle"></i> Ver Casos de Sucesso
+            </a>
+            <a href="#" class="link-btn secondary">
+                <i class="fas fa-graduation-cap"></i> Meu Curso Premium
+            </a>
+        </div>
+
+        <div class="social-links">
+            <a href="#" class="social-icon">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-icon">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-icon">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="#" class="social-icon">
+                <i class="fab fa-tiktok"></i>
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 - Todos os direitos reservados
+        </footer>
+    </div>
+
+    <!-- TELA DE ATIVAÇÃO (visível inicialmente) -->
+    <div class="activation-container" id="activation-screen">
+        <div style="text-align: center;">
+            <h2 style="color: #fdbb2d; margin-bottom: 1rem; background: linear-gradient(45deg, #fdbb2d, #f46b45); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🔑 Ativação da Bio Inteligente</h2>
+            <p style="margin-bottom: 1.5rem;">Sua bio premium precisa ser ativada para uso pessoal.</p>
+            
+            <div class="activation-box">
+                <p style="font-size: 0.9rem; margin-bottom: 1rem; text-align: left;">
+                    <strong>✅ Esta licença permite:</strong><br>
+                    • Uso em suas redes sociais pessoais<br>
+                    • Personalização completa da bio<br>
+                    • Todas as funcionalidades premium<br>
+                    • Suporte e atualizações<br><br>
+                    
+                    <strong>❌ Não permite:</strong><br>
+                    • Revenda ou redistribuição<br>
+                    • Uso para múltiplas pessoas<br>
+                    • Ativação em múltiplos domínios
+                </p>
+            </div>
+
+            <button id="activate-btn" class="activate-btn">
+                ✅ Ativar Minha Licença Pessoal
+            </button>
+            
+            <p style="font-size: 0.8rem; color: #999; margin-top: 1rem;">
+                Ao clicar, você concorda com os termos de uso pessoal
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 🎯 SISTEMA DE ATIVAÇÃO
+            const activationScreen = document.getElementById('activation-screen');
+            const mainContent = document.getElementById('main-content');
+            const activateBtn = document.getElementById('activate-btn');
+            
+            // Verifica se já está ativado
+            const isActivated = localStorage.getItem('bioLicenseActivated');
+            const licenseDomain = localStorage.getItem('bioLicenseDomain');
+            const currentDomain = window.location.hostname;
+            
+            if (isActivated && licenseDomain === currentDomain) {
+                // ✅ JÁ ESTÁ ATIVADO - MOSTRA O CONTEÚDO
+                activationScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+                initializeBio();
+            } else if (isActivated && licenseDomain !== currentDomain) {
+                // ❌ TENTATIVA DE USO EM OUTRO DOMÍNIO
+                showError('Esta licença já foi ativada em outro domínio.');
+            } else {
+                // 🎪 PRIMEIRO USO - MOSTRA TELA DE ATIVAÇÃO
+                activationScreen.style.display = 'block';
+                mainContent.style.display = 'none';
+            }
+            
+            // BOTÃO DE ATIVAÇÃO
+            activateBtn.addEventListener('click', function() {
+                localStorage.setItem('bioLicenseActivated', 'true');
+                localStorage.setItem('bioLicenseDomain', currentDomain);
+                localStorage.setItem('activationDate', new Date().toISOString());
+                
+                // ✅ ATIVAÇÃO CONCLUÍDA
+                activationScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+                initializeBio();
+                
+                console.log('✅ Bio Inteligente ativada para:', currentDomain);
+            });
+            
+            function showError(message) {
+                activationScreen.innerHTML = `
+                    <div style="text-align: center;">
+                        <h2 style="color: #ff6b6b;">🚫 Licença Já Utilizada</h2>
+                        <p>${message}</p>
+                        <p><strong>Domínio original:</strong> ${licenseDomain}</p>
+                        <div style="background: rgba(255,107,107,0.1); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                            <p style="font-size: 0.9rem;">
+                                Cada licença é para uso pessoal em um único domínio.
+                                Para usar em outro domínio, adquira uma nova licença.
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function initializeBio() {
+                // Efeito de digitação para a tagline
+                const tagline = document.querySelector('.tagline');
+                const originalText = tagline.textContent;
+                tagline.textContent = '';
+                
+                let i = 0;
+                function typeWriter() {
+                    if (i < originalText.length) {
+                        tagline.textContent += originalText.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 50);
+                    }
+                }
+                
+                setTimeout(typeWriter, 1000);
+                
+                // Contador animado para as estatísticas
+                const statValues = document.querySelectorAll('.stat-value');
+                statValues.forEach(stat => {
+                    const target = parseInt(stat.textContent.replace(/[^0-9]/g, ''));
+                    let current = 0;
+                    const increment = target / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            stat.textContent = stat.textContent; // Mantém o formato original
+                            clearInterval(timer);
+                        } else {
+                            if (stat.textContent.includes('+')) {
+                                stat.textContent = '+' + Math.floor(current);
+                            } else if (stat.textContent.includes('%')) {
+                                stat.textContent = Math.floor(current) + '%';
+                            } else if (stat.textContent.includes('M')) {
+                                stat.textContent = '+' + (current / 1000000).toFixed(1) + 'M';
+                            }
+                        }
+                    }, 30);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
